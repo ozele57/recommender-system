@@ -1,0 +1,225 @@
+.output { display: flex; flex-direction: column; gap: 1rem; }
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.outputTitle { font-size: 18px; font-weight: 600; }
+.patientLine  { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+.resetBtn {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.resetBtn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+
+.severityBanner {
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.metricVal {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.metricLbl { font-size: 11px; color: var(--text-secondary); }
+
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+/* Medication cards */
+.medList { display: flex; flex-direction: column; gap: 8px; }
+
+.medCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.medCard_blue   { border-left: 3px solid var(--blue-500); }
+.medCard_green  { border-left: 3px solid var(--green-500); }
+.medCard_amber  { border-left: 3px solid var(--amber-500); }
+.medCard_purple { border-left: 3px solid var(--purple-500); }
+
+.medHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.medHeader:hover { background: var(--bg-secondary); }
+
+.medIcon {
+  font-size: 22px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.medMain { flex: 1; min-width: 0; }
+
+.medType {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.medName  { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.medDose  { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+.expandBtn {
+  background: none;
+  border: none;
+  font-size: 10px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.medBody {
+  padding: 0 14px 14px 64px;
+  animation: slideDown 0.15s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rationale { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+.duration  { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+
+.chipRow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+
+.chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.chipGina  { background: #E6F1FB; color: #185FA5; }
+.chipBts   { background: #E1F5EE; color: #085041; }
+.chipNaepp { background: #FAEEDA; color: #633806; }
+
+/* Alert cards */
+.alertCard {
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.alertMajor { background: #FCEBEB; border: 1px solid #F09595; }
+.alertMod   { background: #FAEEDA; border: 1px solid #FAC775; }
+
+.alertIcon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+.alertBody { flex: 1; }
+.alertTitle { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.alertDesc  { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.alertMech  { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; font-style: italic; }
+.alertRec   { font-size: 12px; color: var(--text-primary); margin-top: 6px; }
+
+.safeOk {
+  font-size: 13px;
+  color: var(--green-700);
+  padding: 8px 0;
+}
+
+.empty {
+  font-size: 13px;
+  color: var(--red-700);
+  background: var(--red-50);
+  padding: 12px;
+  border-radius: var(--radius-md);
+}
+
+/* Rule trace */
+.traceBox {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.8;
+  max-height: 400px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.disclaimer {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  line-height: 1.6;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 560px) {
+  .metricsRow { grid-template-columns: 1fr 1fr; }
+  .medBody    { padding-left: 14px; }
+}

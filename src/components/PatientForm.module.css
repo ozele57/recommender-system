@@ -1,0 +1,176 @@
+.form { display: flex; flex-direction: column; gap: 1rem; }
+
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionIcon { font-size: 16px; }
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.full  { grid-column: 1 / -1; }
+
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.12);
+}
+
+.field textarea { resize: vertical; min-height: 70px; }
+
+.inputError { border-color: var(--red-500) !important; }
+.error { font-size: 11px; color: var(--red-700); margin-top: 2px; }
+.hint  { font-size: 11px; color: var(--text-muted); }
+
+/* Severity buttons */
+.severityGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sevBtn {
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.sevBtn:hover { background: var(--bg-secondary); }
+
+.sevStep {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sevLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.sevDesc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.4; }
+
+/* Symptom chips */
+.chipGrid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.chip:hover { background: var(--bg-secondary); }
+
+.chipOn {
+  background: var(--green-50);
+  border-color: var(--green-500);
+  color: var(--green-900);
+  font-weight: 500;
+}
+
+.exacerbationNote {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #FAEEDA;
+  border: 1px solid #FAC775;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: #412402;
+}
+
+/* Submit */
+.submitBtn {
+  padding: 13px 24px;
+  background: var(--green-700);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.15s, transform 0.1s;
+  width: 100%;
+}
+
+.submitBtn:hover   { background: var(--green-900); }
+.submitBtn:active  { transform: scale(0.99); }
+
+.disclaimer {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 1rem;
+}
+
+@media (max-width: 560px) {
+  .fieldGrid    { grid-template-columns: 1fr; }
+  .severityGrid { grid-template-columns: 1fr; }
+}
